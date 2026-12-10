@@ -1,0 +1,17 @@
+{
+  "name": "Controle Sony WEGA",
+  "short_name": "Sony WEGA",
+  "start_url": "/universal_p2_remote_controller/sony_ir_v3.html",
+  "scope": "/universal_p2_remote_controller/",
+  "display": "standalone",
+  "background_color": "#0d0d0d",
+  "theme_color": "#0d0d0d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231b1b1e'/%3E%3Ccircle cx='256' cy='160' r='44' fill='%23d32f2f'/%3E%3Crect x='176' y='250' width='160' height='180' rx='36' fill='%233f3f46'/%3E%3Ctext x='256' y='325' font-family='sans-serif' font-size='56' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E+%3C/text%3E%3Ctext x='256' y='400' font-family='sans-serif' font-size='56' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E-%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Controle Sony WEGA</title>
+<meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.json">
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
@@ -214,6 +216,9 @@ function playSony(cmd) {
   const led = document.getElementById('txLed');
   led.classList.add('active');
   setTimeout(() => led.classList.remove('active'), 140);
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
 }
 </script>
 </body>
