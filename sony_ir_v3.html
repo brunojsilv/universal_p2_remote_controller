@@ -55,9 +55,15 @@
     background: #ff2a2a;
     box-shadow: 0 0 12px #ff2a2a;
   }
-  .top-row {
+  .remote-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .left-col, .right-col {
+    display: flex;
+    flex-direction: column;
     gap: 12px;
   }
   button {
@@ -75,6 +81,7 @@
   .btn-power {
     background: linear-gradient(145deg, #d32f2f, #9a0007);
     height: 70px;
+    width: 100%;
     border-radius: 22px;
     font-size: 15px;
     letter-spacing: 1px;
@@ -82,16 +89,10 @@
   .btn-input {
     background: linear-gradient(145deg, #3f3f46, #27272a);
     height: 70px;
+    width: 100%;
     border-radius: 20px;
     font-size: 14px;
     letter-spacing: 0.5px;
-  }
-  .controls-area {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 12px;
-    align-items: stretch;
-    min-height: 236px;
   }
   .vol-rocker {
     background: #141416;
@@ -101,12 +102,14 @@
     flex-direction: column;
     gap: 9px;
     border: 1px solid #2e2e32;
+    flex: 1;
+    min-height: 220px;
   }
   .btn-vol {
     background: linear-gradient(145deg, #46464f, #2c2c32);
     width: 100%;
     flex: 1;
-    min-height: 104px;
+    min-height: 98px;
     font-size: 25px;
     display: flex;
     flex-direction: column;
@@ -119,8 +122,9 @@
   .vol-down { border-radius: 9px 9px 20px 20px; }
   .btn-mute {
     background: linear-gradient(145deg, #3f3f46, #27272a);
-    height: 100%;
-    min-height: 222px;
+    width: 100%;
+    flex: 1;
+    min-height: 220px;
     border-radius: 22px;
     font-size: 16px;
     letter-spacing: 1px;
@@ -141,22 +145,23 @@
       <div class="led-indicator" id="txLed"></div>
     </div>
 
-    <div class="top-row">
-      <button class="btn-power" onclick="playSony(21)">POWER</button>
-      <button class="btn-input" onclick="playSony(37)">TV / VIDEO</button>
-    </div>
-
-    <div class="controls-area">
-      <div class="vol-rocker">
-        <button class="btn-vol vol-up" onclick="playSony(18)">
-          +<span>VOL</span>
-        </button>
-        <button class="btn-vol vol-down" onclick="playSony(19)">
-          <span>VOL</span>−
-        </button>
+    <div class="remote-grid">
+      <div class="left-col">
+        <button class="btn-power" onclick="playSony(21)">POWER</button>
+        <div class="vol-rocker">
+          <button class="btn-vol vol-up" onclick="playSony(18)">
+            +<span>VOL</span>
+          </button>
+          <button class="btn-vol vol-down" onclick="playSony(19)">
+            <span>VOL</span>−
+          </button>
+        </div>
       </div>
 
-      <button class="btn-mute" onclick="playSony(20)">MUTE</button>
+      <div class="right-col">
+        <button class="btn-input" onclick="playSony(37)">TV / VIDEO</button>
+        <button class="btn-mute" onclick="playSony(20)">MUTE</button>
+      </div>
     </div>
 
     <div class="footer-label">TRINITRON WEGA</div>
