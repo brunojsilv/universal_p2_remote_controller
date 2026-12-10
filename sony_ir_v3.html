@@ -15,23 +15,21 @@
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     min-height: 100dvh;
-    padding: 12px;
+    padding: 28px 20px;
   }
   .remote {
     background: linear-gradient(145deg, #2a2a2e, #1b1b1e);
     width: 100%;
-    max-width: 480px;
-    min-height: calc(100dvh - 24px);
-    padding: 20px 16px 24px;
+    max-width: 400px;
+    padding: 22px 16px 26px;
     border-radius: 32px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.1);
     border: 2px solid #333;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 18px;
   }
   .header-area {
     display: flex;
@@ -43,12 +41,12 @@
     text-align: center;
     letter-spacing: 5px;
     font-weight: 800;
-    font-size: 18px;
+    font-size: 17px;
     color: #bbb;
   }
   .led-indicator {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     background: #330000;
     border-radius: 50%;
     transition: background 0.08s, box-shadow 0.08s;
@@ -59,8 +57,8 @@
   }
   .top-row {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 14px;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 12px;
   }
   button {
     border: none;
@@ -76,61 +74,60 @@
   }
   .btn-power {
     background: linear-gradient(145deg, #d32f2f, #9a0007);
-    height: 86px;
-    border-radius: 24px;
-    font-size: 17px;
+    height: 70px;
+    border-radius: 22px;
+    font-size: 15px;
     letter-spacing: 1px;
   }
   .btn-input {
     background: linear-gradient(145deg, #3f3f46, #27272a);
-    height: 86px;
-    border-radius: 22px;
-    font-size: 16px;
+    height: 70px;
+    border-radius: 20px;
+    font-size: 14px;
     letter-spacing: 0.5px;
   }
   .controls-area {
-    flex: 1;
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 14px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
     align-items: stretch;
-    min-height: 300px;
+    min-height: 236px;
   }
   .vol-rocker {
     background: #141416;
-    padding: 8px;
-    border-radius: 28px;
+    padding: 7px;
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
     border: 1px solid #2e2e32;
   }
   .btn-vol {
     background: linear-gradient(145deg, #46464f, #2c2c32);
     width: 100%;
     flex: 1;
-    min-height: 132px;
-    font-size: 30px;
+    min-height: 104px;
+    font-size: 25px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
-  .btn-vol span { font-size: 14px; color: #ccc; letter-spacing: 1.5px; }
-  .vol-up { border-radius: 22px 22px 10px 10px; }
-  .vol-down { border-radius: 10px 10px 22px 22px; }
+  .btn-vol span { font-size: 12px; color: #ccc; letter-spacing: 1.5px; }
+  .vol-up { border-radius: 20px 20px 9px 9px; }
+  .vol-down { border-radius: 9px 9px 20px 20px; }
   .btn-mute {
     background: linear-gradient(145deg, #3f3f46, #27272a);
     height: 100%;
-    min-height: 280px;
-    border-radius: 24px;
-    font-size: 18px;
+    min-height: 222px;
+    border-radius: 22px;
+    font-size: 16px;
     letter-spacing: 1px;
   }
   .footer-label {
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     color: #777;
     letter-spacing: 2.5px;
   }
