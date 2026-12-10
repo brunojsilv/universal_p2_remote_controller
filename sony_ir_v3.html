@@ -15,21 +15,29 @@
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     min-height: 100dvh;
-    padding: 14px;
+    padding: 12px;
   }
   .remote {
     background: linear-gradient(145deg, #2a2a2e, #1b1b1e);
     width: 100%;
-    max-width: 440px;
-    padding: 24px 18px 28px;
+    max-width: 480px;
+    min-height: calc(100dvh - 24px);
+    padding: 20px 16px 24px;
     border-radius: 32px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.1);
     border: 2px solid #333;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
   .brand {
     text-align: center;
@@ -37,14 +45,12 @@
     font-weight: 800;
     font-size: 18px;
     color: #bbb;
-    margin-bottom: 2px;
   }
   .led-indicator {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     background: #330000;
     border-radius: 50%;
-    margin: -12px auto 0;
     transition: background 0.08s, box-shadow 0.08s;
   }
   .led-indicator.active {
@@ -53,7 +59,7 @@
   }
   .top-row {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1fr 1.25fr;
     gap: 14px;
   }
   button {
@@ -70,36 +76,30 @@
   }
   .btn-power {
     background: linear-gradient(145deg, #d32f2f, #9a0007);
-    height: 74px;
-    border-radius: 22px;
-    font-size: 16px;
+    height: 86px;
+    border-radius: 24px;
+    font-size: 17px;
     letter-spacing: 1px;
   }
   .btn-input {
     background: linear-gradient(145deg, #3f3f46, #27272a);
-    height: 74px;
-    border-radius: 20px;
-    font-size: 15px;
+    height: 86px;
+    border-radius: 22px;
+    font-size: 16px;
     letter-spacing: 0.5px;
   }
   .controls-area {
+    flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1.25fr 1fr;
     gap: 14px;
     align-items: stretch;
-    margin-top: 4px;
-  }
-  .btn-mute {
-    background: linear-gradient(145deg, #3f3f46, #27272a);
-    min-height: 210px;
-    border-radius: 22px;
-    font-size: 17px;
-    letter-spacing: 1px;
+    min-height: 300px;
   }
   .vol-rocker {
     background: #141416;
     padding: 8px;
-    border-radius: 26px;
+    border-radius: 28px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -108,40 +108,48 @@
   .btn-vol {
     background: linear-gradient(145deg, #46464f, #2c2c32);
     width: 100%;
-    height: 108px;
-    font-size: 26px;
+    flex: 1;
+    min-height: 132px;
+    font-size: 30px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4px;
   }
-  .btn-vol span { font-size: 13px; color: #ccc; letter-spacing: 1.5px; }
-  .vol-up { border-radius: 20px 20px 10px 10px; }
-  .vol-down { border-radius: 10px 10px 20px 20px; }
+  .btn-vol span { font-size: 14px; color: #ccc; letter-spacing: 1.5px; }
+  .vol-up { border-radius: 22px 22px 10px 10px; }
+  .vol-down { border-radius: 10px 10px 22px 22px; }
+  .btn-mute {
+    background: linear-gradient(145deg, #3f3f46, #27272a);
+    height: 100%;
+    min-height: 280px;
+    border-radius: 24px;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
   .footer-label {
     text-align: center;
     font-size: 12px;
     color: #777;
     letter-spacing: 2.5px;
-    margin-top: 2px;
   }
 </style>
 </head>
 <body>
 
   <div class="remote">
-    <div class="brand">SONY</div>
-    <div class="led-indicator" id="txLed"></div>
+    <div class="header-area">
+      <div class="brand">SONY</div>
+      <div class="led-indicator" id="txLed"></div>
+    </div>
 
     <div class="top-row">
-      <button class="btn-input" onclick="playSony(37)">TV / VIDEO</button>
       <button class="btn-power" onclick="playSony(21)">POWER</button>
+      <button class="btn-input" onclick="playSony(37)">TV / VIDEO</button>
     </div>
 
     <div class="controls-area">
-      <button class="btn-mute" onclick="playSony(20)">MUTE</button>
-
       <div class="vol-rocker">
         <button class="btn-vol vol-up" onclick="playSony(18)">
           +<span>VOL</span>
@@ -150,6 +158,8 @@
           <span>VOL</span>−
         </button>
       </div>
+
+      <button class="btn-mute" onclick="playSony(20)">MUTE</button>
     </div>
 
     <div class="footer-label">TRINITRON WEGA</div>
