@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Controle Sony WEGA</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: #0d0d0d;
+    color: #eee;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .remote {
+    background: linear-gradient(145deg, #2a2a2e, #1b1b1e);
+    width: 280px;
+    padding: 28px 22px 34px;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.1);
+    border: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .brand {
+    text-align: center;
+    letter-spacing: 4px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #bbb;
+    margin-bottom: 4px;
+  }
+  .led-indicator {
+    width: 8px;
+    height: 8px;
+    background: #330000;
+    border-radius: 50%;
+    margin: -16px auto 0;
+    transition: background 0.08s, box-shadow 0.08s;
+  }
+  .led-indicator.active {
+    background: #ff2a2a;
+    box-shadow: 0 0 10px #ff2a2a;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  button {
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.15);
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+  button:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7);
+  }
+  .btn-power {
+    background: linear-gradient(145deg, #d32f2f, #9a0007);
+    width: 68px;
+    height: 46px;
+    border-radius: 23px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .btn-input {
+    background: linear-gradient(145deg, #3f3f46, #27272a);
+    width: 96px;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+  .controls-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .btn-mute {
+    background: linear-gradient(145deg, #3f3f46, #27272a);
+    width: 78px;
+    height: 54px;
+    border-radius: 16px;
+    font-size: 13px;
+  }
+  .vol-rocker {
+    background: #141416;
+    padding: 6px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid #2e2e32;
+  }
+  .btn-vol {
+    background: linear-gradient(145deg, #46464f, #2c2c32);
+    width: 84px;
+    height: 76px;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-vol span { font-size: 11px; color: #bbb; letter-spacing: 1px; }
+  .vol-up { border-radius: 18px 18px 8px 8px; }
+  .vol-down { border-radius: 8px 8px 18px 18px; }
+  .footer-label {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="remote">
+    <div class="brand">SONY</div>
+    <div class="led-indicator" id="txLed"></div>
+
+    <div class="top-row">
+      <button class="btn-input" onclick="playSony(37)">TV / VIDEO</button>
+      <button class="btn-power" onclick="playSony(21)">POWER</button>
+    </div>
+
+    <div class="controls-area">
+      <button class="btn-mute" onclick="playSony(20)">MUTE</button>
+
+      <div class="vol-rocker">
+        <button class="btn-vol vol-up" onclick="playSony(18)">
+          +<span>VOL</span>
+        </button>
+        <button class="btn-vol vol-down" onclick="playSony(19)">
+          <span>VOL</span>−
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-label">TRINITRON WEGA</div>
+  </div>
+
+<script>
+const SAMPLE_RATE = 48000;
+const CARRIER_FREQ = 20000;
+
+function generateSonyBuffers(command, device = 1) {
+  let bits = [];
+  for (let i = 0; i < 7; i++) bits.push((command >> i) & 1);
+  for (let i = 0; i < 5; i++) bits.push((device >> i) & 1);
+
+  let pulses = [];
+  for (let rep = 0; rep < 3; rep++) {
+    let frameTime = 0;
+    pulses.push({ on: true, us: 2400 });
+    pulses.push({ on: false, us: 600 });
+    frameTime += 3000;
+
+    for (let b of bits) {
+      let onTime = b ? 1200 : 600;
+      pulses.push({ on: true, us: onTime });
+      pulses.push({ on: false, us: 600 });
+      frameTime += onTime + 600;
+    }
+    let gap = Math.max(10000, 45000 - frameTime);
+    pulses.push({ on: false, us: gap });
+  }
+
+  let totalSamples = pulses.reduce((acc, p) => acc + Math.round((p.us / 1e6) * SAMPLE_RATE), 0);
+  let left = new Float32Array(totalSamples);
+  let right = new Float32Array(totalSamples);
+
+  let idx = 0;
+  for (let p of pulses) {
+    let count = Math.round((p.us / 1e6) * SAMPLE_RATE);
+    for (let i = 0; i < count && idx < totalSamples; i++, idx++) {
+      if (p.on) {
+        let val = Math.sin(2 * Math.PI * CARRIER_FREQ * (idx / SAMPLE_RATE));
+        left[idx] = val;
+        right[idx] = -val;
+      } else {
+        left[idx] = 0;
+        right[idx] = 0;
+      }
+    }
+  }
+  return { left, right };
+}
+
+function playSony(cmd) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SAMPLE_RATE });
+  const { left, right } = generateSonyBuffers(cmd);
+  const buffer = ctx.createBuffer(2, left.length, SAMPLE_RATE);
+  buffer.copyToChannel(left, 0);
+  buffer.copyToChannel(right, 1);
+
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.connect(ctx.destination);
+  src.onended = () => ctx.close();
+  src.start();
+
+  const led = document.getElementById('txLed');
+  led.classList.add('active');
+  setTimeout(() => led.classList.remove('active'), 140);
+}
+</script>
+</body>
+</html>
