@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Controle Sony WEGA</title>
 <meta name="theme-color" content="#0d0d0d">
 <link rel="manifest" href="manifest.json">
+<title>Controle Sony WEGA</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
@@ -16,88 +16,90 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 14px;
   }
   .remote {
     background: linear-gradient(145deg, #2a2a2e, #1b1b1e);
-    width: 280px;
-    padding: 28px 22px 34px;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 18px 28px;
     border-radius: 32px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.1);
     border: 2px solid #333;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
   }
   .brand {
     text-align: center;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 18px;
     color: #bbb;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
   .led-indicator {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     background: #330000;
     border-radius: 50%;
-    margin: -16px auto 0;
+    margin: -12px auto 0;
     transition: background 0.08s, box-shadow 0.08s;
   }
   .led-indicator.active {
     background: #ff2a2a;
-    box-shadow: 0 0 10px #ff2a2a;
+    box-shadow: 0 0 12px #ff2a2a;
   }
   .top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
   }
   button {
     border: none;
     color: #fff;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.15);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,255,255,0.16);
     transition: transform 0.06s, box-shadow 0.06s;
   }
   button:active {
-    transform: translateY(2px) scale(0.97);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.7);
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.7);
   }
   .btn-power {
     background: linear-gradient(145deg, #d32f2f, #9a0007);
-    width: 68px;
-    height: 46px;
-    border-radius: 23px;
-    font-size: 12px;
-    letter-spacing: 0.5px;
+    height: 74px;
+    border-radius: 22px;
+    font-size: 16px;
+    letter-spacing: 1px;
   }
   .btn-input {
     background: linear-gradient(145deg, #3f3f46, #27272a);
-    width: 96px;
-    height: 46px;
-    border-radius: 14px;
-    font-size: 12px;
+    height: 74px;
+    border-radius: 20px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
   }
   .controls-area {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 14px;
+    align-items: stretch;
+    margin-top: 4px;
   }
   .btn-mute {
     background: linear-gradient(145deg, #3f3f46, #27272a);
-    width: 78px;
-    height: 54px;
-    border-radius: 16px;
-    font-size: 13px;
+    min-height: 210px;
+    border-radius: 22px;
+    font-size: 17px;
+    letter-spacing: 1px;
   }
   .vol-rocker {
     background: #141416;
-    padding: 6px;
-    border-radius: 24px;
+    padding: 8px;
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -105,24 +107,24 @@
   }
   .btn-vol {
     background: linear-gradient(145deg, #46464f, #2c2c32);
-    width: 84px;
-    height: 76px;
-    font-size: 18px;
+    width: 100%;
+    height: 108px;
+    font-size: 26px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4px;
   }
-  .btn-vol span { font-size: 11px; color: #bbb; letter-spacing: 1px; }
-  .vol-up { border-radius: 18px 18px 8px 8px; }
-  .vol-down { border-radius: 8px 8px 18px 18px; }
+  .btn-vol span { font-size: 13px; color: #ccc; letter-spacing: 1.5px; }
+  .vol-up { border-radius: 20px 20px 10px 10px; }
+  .vol-down { border-radius: 10px 10px 20px 20px; }
   .footer-label {
     text-align: center;
-    font-size: 11px;
-    color: #666;
-    letter-spacing: 2px;
-    margin-top: 4px;
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 2.5px;
+    margin-top: 2px;
   }
 </style>
 </head>
@@ -217,6 +219,7 @@ function playSony(cmd) {
   led.classList.add('active');
   setTimeout(() => led.classList.remove('active'), 140);
 }
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sony-ir-v1';
+const CACHE_NAME = 'sony-ir-v2';
 const ASSETS = [
   '/universal_p2_remote_controller/sony_ir_v3.html',
   '/universal_p2_remote_controller/manifest.json'
